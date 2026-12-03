@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7ff;
+            color: #102b50;
+        }
+
+        .navbar {
+            width: 100%;
+            min-height: 75px;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0, 40, 90, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 19px;
+            font-weight: bold;
+            color: #0759b5;
+        }
+
+        .logo-icon {
+            font-size: 34px;
+        }
+
+        .logo small {
+            display: block;
+            font-size: 11px;
+            color: #263f61;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #183657;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #0866ca;
+        }
+
+        .nav-links .register-btn {
+            background: #075fc3;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+        }
+
+        .hero {
+            min-height: 480px;
+            margin: 25px 4%;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(18, 64, 120, 0.12);
+        }
+
+        .hero-content {
+            padding: 65px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffffff, #e8f2ff);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+            color: #102e55;
+        }
+
+        .hero-content h2 {
+            font-size: 23px;
+            margin-bottom: 17px;
+            color: #16385e;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #435a75;
+            max-width: 430px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 27px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 23px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            color: white;
+            background: #0862c6;
+        }
+
+        .primary-btn:hover {
+            background: #064a99;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            color: #0759b5;
+            border: 1px solid #0759b5;
+            background: white;
+        }
+
+        .secondary-btn:hover {
+            background: #e5f1ff;
+        }
+
+        .hero-image {
+            min-height: 420px;
+            background:
+                linear-gradient(90deg, rgba(8, 35, 70, 0.08), transparent),
+                url("https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=1400&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .features {
+            margin: 0 4% 35px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: white;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(18, 64, 120, 0.08);
+            overflow: hidden;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 25px 12px;
+            border-right: 1px solid #e8edf5;
+        }
+
+        .feature:last-child {
+            border-right: none;
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .feature h3 {
+            font-size: 15px;
+            color: #16385e;
+            margin-bottom: 7px;
+        }
+
+        .feature p {
+            color: #718198;
+            font-size: 12px;
+        }
+
+        .about {
+            padding: 65px 8%;
+            text-align: center;
+            background: #e8f2ff;
+        }
+
+        .section-title {
+            font-size: 30px;
+            color: #12375f;
+            margin-bottom: 15px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+            color: #506783;
+        }
+
+        .contact {
+            padding: 50px 20px;
+            text-align: center;
+            background: white;
+        }
+
+        .contact p {
+            color: #64758b;
+            margin-top: 12px;
+        }
+
+        footer {
+            background: #0c2d54;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 17px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                padding: 45px 25px;
+            }
+
+            .hero-image {
+                min-height: 300px;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 480px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                border-right: none;
+                border-bottom: 1px solid #e8edf5;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🚘</span>
+            <div>
+                Smart Parking
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="register-btn">Register</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <h1>Smart Parking Management System</h1>
+
+            <h2>Park Smart. Drive Happy.</h2>
+
+            <p>
+                Find available parking slots, manage your vehicle entry
+                and exit, and view your parking history with our
+                easy-to-use Smart Parking Management System.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('register') }}" class="btn primary-btn">
+                    Get Started
+                </a>
+
+                <a href="#about" class="btn secondary-btn">
+                    Learn More
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image"></div>
+
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+
+        <div class="feature">
+            <div class="feature-icon">🚘</div>
+            <h3>Real-Time Availability</h3>
+            <p>Check available parking slots easily.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🛡️</div>
+            <h3>Secure & Reliable</h3>
+            <p>Safe and reliable parking management.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🕒</div>
+            <h3>Easy Entry & Exit</h3>
+            <p>Manage vehicle entry and exit quickly.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Detailed History</h3>
+            <p>View your previous parking records.</p>
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Smart Parking</h2>
+
+        <p>
+            Smart Parking Management System is designed to make parking
+            easier and more organized. Users can register, log in,
+            select parking slots, record vehicle entry and exit,
+            and check their parking history. Administrators can
+            monitor parking activity and manage the system.
+        </p>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p>Smart Parking Management System</p>
+        <p>Making parking simple, smart and convenient.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Smart Parking Management System. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

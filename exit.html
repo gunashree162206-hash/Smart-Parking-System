@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Exit - Smart Parking</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7ff;
+    color: #172554;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    background: #172554;
+    color: white;
+    padding: 30px 18px;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: #dbeafe;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px #0000000b;
+}
+
+.card h2 {
+    margin-bottom: 20px;
+}
+
+.vehicle-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.vehicle-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.vehicle-icon {
+    font-size: 28px;
+    color: #2563eb;
+    margin-right: 12px;
+}
+
+.vehicle-number {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.status {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.detail {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.detail small {
+    color: #64748b;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.payment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.fee {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-top: 5px;
+}
+
+.pay-btn {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #64748b;
+}
+
+.empty i {
+    font-size: 45px;
+    color: #94a3b8;
+    margin-bottom: 15px;
+}
+
+.alert {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 13px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="brand">
+        <i class="fa-solid fa-square-parking"></i>
+        Smart Parking
+    </div>
+
+    <a href="{{ url_for('user_dashboard') }}">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="{{ url_for('entry') }}">
+        <i class="fa-solid fa-car"></i> Vehicle Entry
+    </a>
+
+    <a href="{{ url_for('exit_vehicle') }}" class="active">
+        <i class="fa-solid fa-right-from-bracket"></i> Vehicle Exit
+    </a>
+
+    <a href="{{ url_for('history') }}">
+        <i class="fa-solid fa-clock-rotate-left"></i> Parking History
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+        <i class="fa-solid fa-power-off"></i> Logout
+    </a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>Vehicle Exit</h1>
+            <p>Review your active parking and proceed to payment.</p>
+        </div>
+        <i class="fa-solid fa-car-side"
+           style="font-size:35px;color:#2563eb;"></i>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+        <h2><i class="fa-solid fa-car"></i> My Active Parking</h2>
+
+        {% if active %}
+
+            {% for vehicle in active %}
+
+            <div class="vehicle-card">
+
+                <div class="vehicle-top">
+                    <div>
+                        {% if vehicle['vehicle_type'] == 'Car' %}
+                            <i class="fa-solid fa-car vehicle-icon"></i>
+                        {% elif vehicle['vehicle_type'] == 'Bike' %}
+                            <i class="fa-solid fa-motorcycle vehicle-icon"></i>
+                        {% else %}
+                            <i class="fa-solid fa-bicycle vehicle-icon"></i>
+                        {% endif %}
+
+                        <span class="vehicle-number">
+                            {{ vehicle['vehicle_number'] }}
+                        </span>
+                    </div>
+
+                    <span class="status">Currently Parked</span>
+                </div>
+
+                <div class="details">
+                    <div class="detail">
+                        <small>Vehicle Type</small>
+                        <strong>{{ vehicle['vehicle_type'] }}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Parking Slot</small>
+                        <strong>{{ vehicle['slot_number'] }}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Entry Time</small>
+                        <strong>{{ vehicle['entry_time'] }}</strong>
+                    </div>
+                </div>
+
+                <div class="payment-row">
+                    <div>
+                        <small>Parking Fee</small>
+                        <div class="fee">
+                            ₹{{ "%.2f"|format(vehicle['fee'] or 0) }}
+                        </div>
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('create_payment', record_id=vehicle['id']) }}">
+
+                        <button type="submit" class="pay-btn">
+                            <i class="fa-solid fa-credit-card"></i>
+                            Pay Online
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                <i class="fa-solid fa-square-parking"></i>
+                <h3>No Active Parking</h3>
+                <p>You don't have any vehicles currently parked.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

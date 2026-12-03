@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Entry | Smart Parking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #24324a;
+            overflow-x: hidden;
+        }
+
+        /* FIXED SIDEBAR */
+
+        .sidebar {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 280px !important;
+            height: 100vh !important;
+            background: #14213d !important;
+            color: white;
+            padding: 30px 20px;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 55px;
+            white-space: nowrap;
+        }
+
+        .menu a {
+            display: block;
+            color: #dce5f5;
+            text-decoration: none;
+            padding: 15px;
+            margin: 8px 0;
+            border-radius: 9px;
+            font-size: 17px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2878e8;
+            color: white;
+        }
+
+        /* MAIN CONTENT - IMPORTANT FIX */
+
+        .main {
+            display: block !important;
+            position: relative !important;
+            margin-left: 280px !important;
+            width: calc(100% - 280px) !important;
+            min-height: 100vh;
+            min-width: 0;
+        }
+
+        .topbar {
+            width: 100%;
+            min-height: 75px;
+            background: white;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .topbar h2 {
+            color: #172b4d;
+            font-size: 22px;
+        }
+
+        .topbar span {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .content {
+            width: 100%;
+            padding: 35px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #172b4d;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        /* FORM AND VEHICLE PANEL */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+            gap: 25px;
+            width: 100%;
+        }
+
+        .entry-card,
+        .image-panel {
+            width: 100%;
+            min-width: 0;
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(30,60,100,0.08);
+        }
+
+        .entry-card h2 {
+            color: #172b4d;
+            font-size: 25px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .form-group label {
+            display: block;
+            color: #344563;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 55px;
+            padding: 14px;
+            border: 1px solid #d8e0ec;
+            border-radius: 10px;
+            background: white;
+            color: #344563;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2878e8;
+            box-shadow: 0 0 0 3px rgba(40,120,232,0.1);
+        }
+
+        .slot-help {
+            margin-top: 9px;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .submit-btn {
+            width: 100%;
+            min-height: 55px;
+            border: none;
+            border-radius: 10px;
+            background: #2878e8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #185fc4;
+        }
+
+        .submit-btn:disabled {
+            background: #9bbce9;
+            cursor: not-allowed;
+        }
+
+        /* VEHICLE PANEL */
+
+        .image-panel {
+            background: linear-gradient(145deg, #eaf3ff, #ffffff);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .image-panel h2 {
+            color: #172b4d;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .info-text {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .vehicle-icons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .vehicle-item {
+            background: white;
+            padding: 20px 12px;
+            border-radius: 14px;
+            flex: 1 1 100px;
+            max-width: 140px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .emoji {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .vehicle-item p {
+            font-weight: bold;
+            color: #344563;
+            margin-bottom: 7px;
+        }
+
+        .vehicle-item small {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* ALERTS */
+
+        .flash-message {
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            background: #e8f1ff;
+            color: #185fc4;
+        }
+
+        .flash-message.danger {
+            background: #ffe8e8;
+            color: #b42318;
+        }
+
+        .flash-message.success {
+            background: #e5f8ed;
+            color: #167341;
+        }
+
+        .flash-message.warning {
+            background: #fff4d6;
+            color: #8a5a00;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                position: relative !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                margin: 3px;
+                padding: 10px;
+            }
+
+            .main {
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+
+            .topbar {
+                padding: 18px;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .entry-card,
+            .image-panel {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">🚘 Smart Parking</div>
+
+        <nav class="menu">
+
+            {% if session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('user_dashboard') }}">Dashboard</a>
+            {% endif %}
+
+            <a href="{{ url_for('entry') }}" class="active">Parking Entry</a>
+            <a href="{{ url_for('exit_vehicle') }}">Parking Exit</a>
+            <a href="{{ url_for('history') }}">Parking History</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+            <h2>Parking Entry</h2>
+            <span>Welcome, {{ session.get('name', 'User') }}</span>
+        </header>
+
+        <section class="content">
+
+            <div class="page-heading">
+                <h1>Vehicle Entry</h1>
+                <p>Enter your vehicle details and select the correct parking slot.</p>
+            </div>
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="content-grid">
+
+                <!-- ENTRY FORM -->
+
+                <div class="entry-card">
+
+                    <h2>🅿️ Enter Parking Details</h2>
+
+                    <form method="POST" action="{{ url_for('entry') }}">
+
+                        <div class="form-group">
+                            <label for="vehicle_number">Vehicle Number</label>
+                            <input
+                                type="text"
+                                id="vehicle_number"
+                                name="vehicle_number"
+                                placeholder="Enter vehicle number"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicle_type">Vehicle Type</label>
+
+                            <select
+                                id="vehicle_type"
+                                name="vehicle_type"
+                                required
+                            >
+                                <option value="">Select Vehicle Type</option>
+                                <option value="Car">🚗 Car</option>
+                                <option value="Bike">🏍️ Bike</option>
+                                <option value="Bicycle">🚲 Bicycle</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="slot_number">Available Parking Slot</label>
+
+                            <select
+                                id="slot_number"
+                                name="slot_number"
+                                required
+                                disabled
+                            >
+                                <option value="">First select vehicle type</option>
+
+                                {% for slot in slots %}
+                                    <option
+                                        value="{{ slot.slot_number }}"
+                                        data-type="{{ slot.vehicle_type }}"
+                                    >
+                                        {{ slot.slot_number }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <div class="slot-help" id="slot-help">
+                                Select a vehicle type to see its available slots.
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="submit-btn"
+                            id="submit-btn"
+                            disabled
+                        >
+                            Confirm Parking Entry
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- VEHICLE INFORMATION -->
+
+                <div class="image-panel">
+
+                    <h2>Choose Your Vehicle</h2>
+
+                    <p class="info-text">
+                        Separate parking spaces are available for each vehicle type.
+                    </p>
+
+                    <div class="vehicle-icons">
+
+                        <div class="vehicle-item">
+                            <div class="emoji">🚗</div>
+                            <p>Car</p>
+                            <small>CAR01–10</small>
+                        </div>
+
+                        <div class="vehicle-item">
+                            <div class="emoji">🏍️</div>
+                            <p>Bike</p>
+                            <small>BIKE01–10</small>
+                        </div>
+
+                        <div class="vehicle-item">
+                            <div class="emoji">🚲</div>
+                            <p>Bicycle</p>
+                            <small>CYCLE01–10</small>
+                        </div>
+
+                    </div>
+
+                    <p class="info-text">
+                        Select the correct vehicle type. Only matching available
+                        parking slots will be displayed.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SLOT FILTER -->
+
+    <script>
+        const vehicleType = document.getElementById("vehicle_type");
+        const slotSelect = document.getElementById("slot_number");
+        const slotHelp = document.getElementById("slot-help");
+        const submitButton = document.getElementById("submit-btn");
+
+        const allSlots = Array.from(
+            slotSelect.querySelectorAll("option[data-type]")
+        ).map(option => ({
+            value: option.value,
+            type: option.dataset.type,
+            text: option.textContent.trim()
+        }));
+
+        function filterParkingSlots() {
+
+            const selectedType = vehicleType.value;
+
+            slotSelect.innerHTML = "";
+
+            const firstOption = document.createElement("option");
+            firstOption.value = "";
+
+            if (!selectedType) {
+                firstOption.textContent = "First select vehicle type";
+                slotSelect.appendChild(firstOption);
+                slotSelect.disabled = true;
+                submitButton.disabled = true;
+                slotHelp.textContent =
+                    "Select a vehicle type to see its available slots.";
+                return;
+            }
+
+            const matchingSlots = allSlots.filter(
+                slot => slot.type === selectedType
+            );
+
+            if (matchingSlots.length === 0) {
+                firstOption.textContent = "No available slots";
+                slotSelect.appendChild(firstOption);
+                slotSelect.disabled = true;
+                submitButton.disabled = true;
+                slotHelp.textContent =
+                    "No available " + selectedType + " parking slots.";
+                return;
+            }
+
+            firstOption.textContent = "-- Select Available Slot --";
+            slotSelect.appendChild(firstOption);
+
+            matchingSlots.forEach(slot => {
+                const option = document.createElement("option");
+                option.value = slot.value;
+                option.textContent = slot.text;
+                slotSelect.appendChild(option);
+            });
+
+            slotSelect.disabled = false;
+            submitButton.disabled = true;
+
+            slotHelp.textContent =
+                matchingSlots.length + " available " +
+                selectedType + " parking slot(s).";
+        }
+
+        vehicleType.addEventListener("change", filterParkingSlots);
+
+        slotSelect.addEventListener("change", function () {
+            submitButton.disabled = !slotSelect.value;
+        });
+    </script>
+
+</body>
+</html>

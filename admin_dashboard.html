@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Smart Parking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #24324a;
+    overflow-x: hidden;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    padding: 30px 20px;
+    background: #14213d;
+    color: white;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.menu a {
+    display: block;
+    padding: 15px;
+    margin: 8px 0;
+    color: #dce5f5;
+    text-decoration: none;
+    border-radius: 9px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #2878e8;
+    color: white;
+}
+
+.main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+}
+
+.topbar {
+    background: white;
+    padding: 23px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.topbar h2 {
+    color: #172b4d;
+}
+
+.admin-label {
+    background: #eaf2ff;
+    color: #2878e8;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.content {
+    padding: 30px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 30px;
+    color: #172b4d;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #718096;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(30,60,100,0.06);
+}
+
+.stat-card p {
+    color: #718096;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: #172b4d;
+    font-size: 30px;
+}
+
+.stat-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.panel {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(30,60,100,0.06);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-header h2 {
+    color: #172b4d;
+    font-size: 21px;
+}
+
+.search {
+    padding: 12px 15px;
+    width: 270px;
+    max-width: 100%;
+    border: 1px solid #d8e0ec;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search:focus {
+    border-color: #2878e8;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #edf3fc;
+    color: #344563;
+    padding: 15px 12px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+    color: #53647c;
+    white-space: nowrap;
+}
+
+tr:hover td {
+    background: #f8faff;
+}
+
+.status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.parked {
+    background: #fff1d6;
+    color: #a66a00;
+}
+
+.completed,
+.available {
+    background: #e3f8ec;
+    color: #16834a;
+}
+
+.occupied {
+    color: #b42318;
+    background: #ffe8e8;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+}
+
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 13px;
+}
+
+.slot-card {
+    padding: 17px;
+    border: 1px solid #e4eaf2;
+    border-radius: 12px;
+    background: #fafcff;
+}
+
+.slot-card strong {
+    display: block;
+    color: #172b4d;
+    margin-bottom: 8px;
+}
+
+.slot-card small {
+    color: #718096;
+}
+
+@media(max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        margin: 3px;
+        padding: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .topbar {
+        padding: 18px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">🚘 Smart Parking</div>
+
+    <nav class="menu">
+        <a href="{{ url_for('admin_dashboard') }}" class="active">Dashboard</a>
+        <a href="{{ url_for('entry') }}">Parking Entry</a>
+        <a href="{{ url_for('exit_vehicle') }}">Parking Exit</a>
+        <a href="{{ url_for('history') }}">Parking History</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h2>Admin Dashboard</h2>
+        <span class="admin-label">Administrator</span>
+    </header>
+
+    <section class="content">
+
+        <div class="heading">
+            <h1>Welcome, Admin 👋</h1>
+            <p>Manage registered users, vehicles and parking information.</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <p>Registered Users</p>
+                <h2>{{ total_users }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚗</div>
+                <p>Total Vehicles</p>
+                <h2>{{ total_vehicles }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🅿️</div>
+                <p>Total Parking Slots</p>
+                <h2>{{ total_slots }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <p>Available Slots</p>
+                <h2>{{ available_slots }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚙</div>
+                <p>Occupied Slots</p>
+                <h2>{{ occupied_slots }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <p>Total Revenue</p>
+                <h2>₹{{ "%.2f"|format(total_revenue) }}</h2>
+            </div>
+
+        </div>
+
+        <!-- ALL VEHICLES -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h2>🚘 All Vehicle Details</h2>
+                <input type="text" class="search" id="vehicleSearch"
+                       placeholder="Search vehicle, owner, phone...">
+            </div>
+
+            <div class="table-container">
+                <table id="vehicleTable">
+
+                    <thead>
+                        <tr>
+                            <th>Owner Name</th>
+                            <th>Phone Number</th>
+                            <th>Email</th>
+                            <th>Vehicle Number</th>
+                            <th>Vehicle Type</th>
+                            <th>Parking Slot</th>
+                            <th>Entry Time</th>
+                            <th>Exit Time</th>
+                            <th>Fee</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in records %}
+                        <tr>
+                            <td>{{ record.owner_name or 'Unknown' }}</td>
+                            <td>{{ record.owner_phone or 'Not provided' }}</td>
+                            <td>{{ record.owner_email or 'Not provided' }}</td>
+                            <td><strong>{{ record.vehicle_number }}</strong></td>
+                            <td>{{ record.vehicle_type }}</td>
+                            <td>{{ record.slot_number }}</td>
+                            <td>{{ record.entry_time }}</td>
+                            <td>{{ record.exit_time or 'Not exited' }}</td>
+                            <td>₹{{ "%.2f"|format(record.fee or 0) }}</td>
+                            <td>
+                                {% if record.status == 'Parked' %}
+                                <span class="status parked">Parked</span>
+                                {% else %}
+                                <span class="status completed">Completed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="10" class="empty">
+                                No vehicle records available yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <!-- REGISTERED USERS -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h2>👥 Registered Users</h2>
+                <input type="text" class="search" id="userSearch"
+                       placeholder="Search user name or phone...">
+            </div>
+
+            <div class="table-container">
+                <table id="userTable">
+
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Phone Number</th>
+                            <th>Email Address</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.name }}</td>
+                            <td>{{ user.phone or 'Not provided' }}</td>
+                            <td>{{ user.email }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="empty">
+                                No registered users found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <!-- PARKING SLOTS -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h2>🅿️ Parking Slot Management</h2>
+            </div>
+
+            <div class="slot-grid">
+                {% for slot in slots %}
+                <div class="slot-card">
+                    <strong>{{ slot.slot_number }}</strong>
+                    <small>{{ slot.vehicle_type }}</small>
+                    <br><br>
+
+                    {% if slot.status == 'Available' %}
+                    <span class="status available">Available</span>
+                    {% else %}
+                    <span class="status occupied">Occupied</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+document.getElementById("vehicleSearch").addEventListener("input", function() {
+    const value = this.value.toLowerCase();
+
+    document.querySelectorAll("#vehicleTable tbody tr").forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+
+document.getElementById("userSearch").addEventListener("input", function() {
+    const value = this.value.toLowerCase();
+
+    document.querySelectorAll("#userTable tbody tr").forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
